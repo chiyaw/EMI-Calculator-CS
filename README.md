@@ -1,16 +1,105 @@
-# React + Vite
+# Credit Samadhan — EMI Calculator
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A simple, single-page EMI calculator built with React and Tailwind. Users enter a loan amount, annual interest rate, and tenure in years, and the app shows the monthly EMI in INR.
 
-Currently, two official plugins are available:
+**Live demo:** https://emi-calculator-cs.vercel.app/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## What It Does
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Takes three inputs: loan amount, interest rate (% per annum), and tenure (years).
+- Calculates the monthly EMI using the standard amortization formula.
+- Formats the result as Indian Rupees with Indian numbering (`₹5,00,000` style, not `₹500,000`).
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Tech Stack
+
+- **React** — UI
+- **Vite** — dev server and build
+- **Tailwind CSS** — styling
+
+---
+
+## The Math
+
+EMI is calculated with the standard loan amortization formula:
+
+```
+EMI = [P × r × (1 + r)^n] / [(1 + r)^n - 1]
+```
+
+where:
+- `P` = principal (loan amount)
+- `r` = monthly interest rate = `annualRate / 12 / 100`
+- `n` = total number of monthly installments = `tenureInYears × 12`
+
+**Edge case:** if the interest rate is `0`, the formula divides by zero. In that case the EMI is just `P / n` (principal split evenly across months).
+
+The implementation also guards against `Infinity` and `NaN` (e.g. when tenure is `0`), so the UI never shows `₹Infinity` or `₹NaN`.
+
+---
+
+## Getting Started
+
+```bash
+# install dependencies
+npm install
+
+# start the dev server
+npm run dev
+
+# build for production
+npm run build
+```
+
+The app runs on `http://localhost:5173` by default.
+
+---
+
+## Project Structure
+
+```
+.
+├── src/
+│   ├── assets/
+│   │   └── CS.png          # logo
+│   ├── App.jsx             # the whole app
+│   ├── main.jsx            # entry point
+│   └── index.css           # tailwind directives
+├── public/
+├── index.html
+├── package.json
+├── tailwind.config.js
+└── vite.config.js
+```
+
+---
+
+## Design Decisions
+
+A few notes on why things are the way they are, in case you're wondering.
+
+**`step="any"` on the interest rate field.**
+Rates are often decimal (`8.5%`, `9.75%`). Without `step="any"`, browsers can reject those values or step them in whole increments, which feels broken.
+
+**Indian currency formatting.**
+`Intl.NumberFormat("en-IN", { style: "currency", currency: "INR" })` gives proper Indian lakh/crore grouping (`₹5,00,000`) instead of the Western `₹500,000`. The app is aimed at Indian users, so this matters.
+
+**Single component.**
+The whole thing is one `App.jsx` file. Could be split into `InputField`, `ResultCard`, etc., but for three inputs and one output that's overengineering. If the app grows (amortization schedule, principal/interest breakdown, charts), then it's worth breaking up.
+
+**Tailwind instead of CSS modules.**
+The styling is mostly utility classes with a few arbitrary values for the exact green used (`#b1f1c2`). For a project this small, Tailwind keeps everything in one place and avoids context-switching between JSX and CSS files.
+
+**Green theme.**
+Matches the Credit Samadhan brand color. The focus rings, borders, header, and result card all use shades of green so nothing feels off-theme.
+
+---
+
+## Deployment
+
+The app is deployed on Vercel. The production build is just static files (`npm run build` outputs to `dist/`), so it works on any static host — Vercel, Netlify, GitHub Pages, Cloudflare Pages, etc.
+
+## 
