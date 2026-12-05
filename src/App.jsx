@@ -40,12 +40,11 @@ function App() {
 
   return (
     <div className="w-full min-h-screen bg-gray-100 flex items-center justify-center p-4">
-      <div className="w-full max-w-3xl bg-white rounded-2xl shadow-xl flex flex-col overflow-hidden">
-        <div className="w-full bg-green-300 rounded-b-[35%] px-6 pt-8 pb-12 flex items-center justify-center gap-3">
+      <div className="w-full max-w-2xl bg-white rounded-2xl shadow-xl flex flex-col overflow-hidden">
+        <div className="w-full bg-green-300 rounded-b-[35%] px-6 pt-8 pb-12 flex flex-col items-center justify-center gap-3">
           <img src={logo} alt="logo" className="w-50 h-20" />
           <div className="text-left">
-            <h1 className="text-2xl font-bold text-gray-800">Credit Samadhan</h1>
-            <p className="text-sm text-gray-600">EMI Calculator</p>
+            <h1 className="text-2xl font-bold text-gray-800">EMI Calculator</h1>
           </div>
         </div>
 
